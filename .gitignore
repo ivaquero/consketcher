@@ -8,4 +8,6 @@
 
 # Extras
 articles
-test.*
+
+/test.*
+/out/
