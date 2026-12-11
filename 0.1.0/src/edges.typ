@@ -13,21 +13,23 @@
   marks: "-",
   label: none,
   label-pos: 0.5,
-  label-side: left,
+  label-side: true,
   corner: none,
   corner-radius: 4pt,
   ..options,
-) = edge(
-  n1,
-  n2,
-  marks: marks,
-  label: label,
-  label-pos: label-pos,
-  label-side: label-side,
-  corner: corner,
-  corner-radius: corner-radius,
-  ..options,
-)
+) = {
+  let args = (
+    marks: marks,
+    label: label,
+    label-pos: label-pos,
+    label-side: label-side,
+    corner-radius: corner-radius,
+  )
+  // fletcher 0.6 picks the "corner" edge kind as soon as the argument is
+  // present, so a straight edge must omit it entirely.
+  if corner != none { args.insert("corner", corner) }
+  edge(n1, n2, ..args, ..options)
+}
 
 #let arrow(
   n1,
@@ -35,7 +37,7 @@
   label,
   marks: none,
   label-pos: 0.5,
-  label-side: left,
+  label-side: true,
   dashed: false,
   corner: none,
   corner-radius: none,
@@ -58,7 +60,7 @@
   label,
   marks: none,
   label-pos: 0.5,
-  label-side: left,
+  label-side: true,
   dashed: false,
   corner: none,
   corner-radius: none,
@@ -79,11 +81,10 @@
   n1,
   n2,
   label,
-  label-pos: 0.15,
-  label-side: left,
+  label-pos: 0.45,
+  label-side: true,
   marks: "-|>",
   height: 1.25,
-  corner: right,
   corner-radius: 4pt,
   ..options,
 ) = edge(
@@ -95,7 +96,6 @@
   label: label,
   label-pos: label-pos,
   label-side: label-side,
-  corner: corner,
   corner-radius: corner-radius,
   ..options,
 )
@@ -104,11 +104,10 @@
   n1,
   n2,
   label,
-  label-pos: 0.15,
-  label-side: left,
+  label-pos: 0.6,
+  label-side: true,
   marks: "-|>",
   height: 1.25,
-  corner: right,
   corner-radius: 4pt,
   offset: 1,
   ..options,
@@ -122,7 +121,6 @@
   label: label,
   label-pos: label-pos,
   label-side: label-side,
-  corner: corner,
   corner-radius: corner-radius,
   ..options,
 )
@@ -131,11 +129,10 @@
   n1,
   n2,
   label,
-  label-pos: 0.15,
-  label-side: left,
+  label-pos: 0.45,
+  label-side: true,
   marks: "-|>",
   height: 2.5,
-  corner: right,
   corner-radius: 4pt,
   ..options,
 ) = edge(
@@ -147,7 +144,6 @@
   label: label,
   label-pos: label-pos,
   label-side: label-side,
-  corner: corner,
   corner-radius: corner-radius,
   ..options,
 )
@@ -156,11 +152,10 @@
   n1,
   n2,
   label,
-  label-pos: 0.15,
-  label-side: left,
+  label-pos: 0.45,
+  label-side: true,
   marks: "-|>",
   height: 2.5,
-  corner: right,
   corner-radius: 4pt,
   offset: 1,
   ..options,
@@ -173,7 +168,6 @@
   label: label,
   label-pos: label-pos,
   label-side: label-side,
-  corner: corner,
   corner-radius: corner-radius,
   ..options,
 )

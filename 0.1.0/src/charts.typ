@@ -101,8 +101,8 @@
     H,
     L,
     edge-label(output2, size: label-size),
-    label-pos: 0.25,
-    corner: right,
+    label-pos: 0.5,
+    corner: "-|",
   ),
 )
 
@@ -141,7 +141,7 @@
   edge-maker(C, A, output),
   edge-maker(A, P, output2),
   edge-maker(P, O2, output3),
-  boundary-edge-maker(B1, B2, none, marks: "--", corner: left),
+  boundary-edge-maker(B1, B2, none, marks: "--"),
   label-maker(M, subunit),
 )
 
@@ -182,8 +182,8 @@
   edge-maker(R, O, none),
   edge-maker(O, T, input),
   edge-maker(T, A, output),
-  edge-maker(A, S, none, corner: right),
-  edge-maker(S, O, output2, label-pos: 0.6, corner: right),
+  edge-maker(A, S, none, corner: "|-"),
+  edge-maker(S, O, output2, label-pos: 1.2, corner: "-|"),
 )
 
 #let closed-loop-block(plant) = control-diagram(

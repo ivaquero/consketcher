@@ -1,4 +1,4 @@
-#import "@preview/fletcher:0.6.0": node, shapes
+#import "@preview/fletcher:0.6.0": node
 
 // Node primitives and node-like decorations.
 #let _as-offset(x, y) = if type(y) == array {
@@ -34,8 +34,8 @@
   sym,
   label,
   shape: shape,
-  radius: radius,
-  height: height,
+  // round nodes are sized by radius alone in fletcher 0.6
+  radius: if radius != auto { radius } else { height / 2 },
   ..options,
 )
 
@@ -50,7 +50,9 @@
 ) = node(
   sym,
   label,
-  shape: shapes.triangle.with(dir: dir, fit: fit),
+  shape: "triangle",
+  dir: dir,
+  fit: fit,
   width: width,
   height: height,
   ..options,
